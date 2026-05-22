@@ -1,0 +1,43 @@
+POST http://127.0.0.1:5001/api/users
+Content-Type: application/json
+
+{
+  "username": "Alexey",
+  "email": "alexey2@example.com"
+}
+
+### Добавление категории для пользователя
+POST http://127.0.0.1:5001/api/categories
+Content-Type: application/json
+
+{
+  "name": "Продукты",
+  "type": "expense",
+  "user_id": 1
+}
+
+### Добавление транзакции
+POST http://127.0.0.1:5001/api/transactions
+Content-Type: application/json
+
+{
+  "amount": 300,
+  "description": "Поход в Пятерочку",
+  "category_id": 1,
+  "user_id": 1
+}
+
+### Получение списка всех транзакций
+GET http://127.0.0.1:5001/api/transactions
+
+### Получение транзакций конкретного пользователя
+GET http://127.0.0.1:5001/api/transactions?user_id=999
+
+### Удаление транзакции (вместо 2 подставь ID той транзакции, которую хочешь удалить)
+DELETE http://127.0.0.1:5001/api/transactions/2
+
+### Получение статистикии расходов
+GET http://127.0.0.1:5001/api/statistics?user_id=1
+
+### Получение типов операций
+GET http://127.0.0.1:5001/api/statistics/types?user_id=1
